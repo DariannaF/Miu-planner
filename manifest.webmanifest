@@ -1,0 +1,18 @@
+{
+  "name": "Miu Planner",
+  "short_name": "Miu Planner",
+  "description": "Лавандовый планер с котиком Мией",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f0fc",
+  "theme_color": "#8f70bd",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "cat-miya.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

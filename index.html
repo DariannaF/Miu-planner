@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f70bd">
+<meta name="description" content="Miu Planner — уютный лавандовый планер с котиком Мией.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="cat-miya.png">
+<link rel="stylesheet" href="style.css">
+<title>Miu Planner</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div><div class="eyebrow">ТВОЙ МАЛЕНЬКИЙ ПОМОЩНИК</div><h1>Miu Planner <span>✦</span></h1></div>
+    <button class="icon-btn" id="backupBtn" title="Экспорт резервной копии" aria-label="Экспорт">⇧</button>
+  </header>
+  <main>
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="hello" id="greeting">Привет! 💜</p>
+        <h2>Давай сделаем<br>день чуточку легче.</h2>
+        <p class="muted" id="todayLabel"></p>
+        <div class="mood-pill" id="moodPill">Мия рада тебя видеть ✨</div>
+      </div>
+      <img src="cat-miya.png" alt="Мия — белая пушистая кошечка с лавандовым бантиком">
+    </section>
+
+    <section class="stats">
+      <div class="stat card"><span>Задачи сегодня</span><b id="taskCount">0</b></div>
+      <div class="stat card"><span>Выполнено</span><b id="doneCount">0</b></div>
+      <div class="stat card"><span>Звёздочки</span><b id="starCount">0 ✦</b></div>
+    </section>
+
+    <nav class="tabs card" aria-label="Период планирования">
+      <button class="tab active" data-view="day">День</button>
+      <button class="tab" data-view="month">Месяц</button>
+      <button class="tab" data-view="year">Год</button>
+    </nav>
+
+    <section id="dayView" class="view">
+      <div class="section-head"><div><p class="eyebrow">МАЛЕНЬКИЕ ШАГИ</p><h2>Мой день</h2></div><span class="paw">🐾</span></div>
+      <form id="taskForm" class="add-form card">
+        <input id="taskInput" maxlength="100" placeholder="Что хочется успеть?" required>
+        <input id="taskTime" type="time" aria-label="Время (необязательно)">
+        <button class="primary" type="submit">Добавить</button>
+      </form>
+      <div class="filter-row">
+        <label for="taskDate">Дата</label><input id="taskDate" type="date">
+        <button class="text-btn" id="todayBtn">Сегодня</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <div class="gentle-note">🌷 Не всё должно быть сделано сегодня. Перенеси то, что подождёт.</div>
+    </section>
+
+    <section id="monthView" class="view hidden">
+      <div class="section-head"><div><p class="eyebrow">НЕЖНО К СЕБЕ</p><h2>Планы месяца</h2></div><span class="paw">🌙</span></div>
+      <div class="month-switch card">
+        <button class="icon-btn" id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+        <h3 id="monthTitle"></h3>
+        <button class="icon-btn" id="nextMonth" aria-label="Следующий месяц">›</button>
+      </div>
+      <div id="calendar" class="calendar card"></div>
+      <form id="monthGoalForm" class="goal-form card">
+        <label for="monthGoalInput">Цель или важный план на месяц</label>
+        <div class="inline-form"><input id="monthGoalInput" maxlength="120" placeholder="Например, разобрать фотографии"><button class="primary">＋</button></div>
+      </form>
+      <div id="monthGoals" class="goal-list"></div>
+    </section>
+
+    <section id="yearView" class="view hidden">
+      <div class="section-head"><div><p class="eyebrow">БОЛЬШИЕ МЕЧТЫ</p><h2>Мой год</h2></div><span class="paw">⭐</span></div>
+      <div class="year-card card">
+        <div class="year-top"><span>Год в фокусе</span><strong id="yearTitle"></strong></div>
+        <p class="muted">Большие цели начинаются с маленьких шагов.</p>
+        <form id="yearGoalForm" class="inline-form"><input id="yearGoalInput" maxlength="140" placeholder="Моя цель на этот год"><button class="primary">＋</button></form>
+      </div>
+      <div id="yearGoals" class="goal-list"></div>
+      <div class="reward-card card">
+        <div><p class="eyebrow">КОЛЛЕКЦИЯ МИИ</p><h3>Маленькие радости</h3><p class="muted">Зарабатывай звёздочки, выполняя задачи. Без штрафов за отдых 💜</p></div>
+        <div class="accessories" id="accessories"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>С любовью, Мия</span><span>♡</span></footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
